@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Madrasa — Official Inauguration</title>
+<meta name="description" content="Official inauguration of Smart Madrasa digital management system.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================================
+   EDIT THESE VALUES
+   ==========================================
+   Change any value below and it updates
+   everywhere it appears on the screen. */
+:root{
+  --madrasa-name:   "Hidayathul Islam Higher Secondary Madrasa, Kavumbadi";
+  --place-name:      "Kannur, Kerala";
+  --principal-name:  "Principal Name";
+  --manager-name:    "Manager Name";
+  --phone:           "+91 98765 43210";
+  --email:           "info@yourmadrasa.org";
+  --address:         "Main Road, Your Locality, Kozhikode, Kerala";
+  --website:         "www.smartmadrasa.app";
+
+  --primary:    #0F4C3A;
+  --primary-2:  #0B3527;
+  --secondary:  #1D7A5E;
+  --gold:       #D4AF37;
+  --gold-light: #E9CE7C;
+  --white:      #FFFFFF;
+}
+.var-madrasa-name::before{ content: var(--madrasa-name); }
+.var-place-name::before{ content: var(--place-name); }
+.var-principal-name::before{ content: var(--principal-name); }
+.var-manager-name::before{ content: var(--manager-name); }
+.var-phone::before{ content: var(--phone); }
+.var-email::before{ content: var(--email); }
+.var-address::before{ content: var(--address); }
+.var-website::before{ content: var(--website); }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{
+  margin:0; height:100%;
+  font-family:'Outfit',sans-serif;
+  overflow:hidden;
+  background: var(--primary-2);
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; }
+}
+
+.screen{
+  position:relative;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(29,122,94,.55), transparent 60%),
+    linear-gradient(180deg, var(--primary-2) 0%, var(--primary) 55%, #0B3527 100%);
+  padding: clamp(28px,4vh,48px) clamp(20px,4vw,60px);
+}
+
+/* Islamic geometric texture */
+.pattern{
+  position:absolute; inset:0;
+  opacity:.14;
+  background-image: conic-gradient(from 45deg at 50% 50%, var(--gold) 0 12.5%, transparent 0 25%);
+  background-size: 110px 110px;
+  mask-image: radial-gradient(circle at 50% 40%, black 0%, transparent 75%);
+}
+.glow{
+  position:absolute;
+  width:min(70vw,640px); height:min(70vw,640px);
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(212,175,55,.22), transparent 70%);
+  top:-20%; left:50%; transform:translateX(-50%);
+  animation: floatY 9s ease-in-out infinite;
+}
+@keyframes floatY{ 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(-16px);} }
+@keyframes floatSlow{ 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-10px) rotate(6deg);} }
+@keyframes spinSlow{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(22px);} to{opacity:1; transform:translateY(0);} }
+
+/* Geometric friezes — top & bottom borders, mosque-tilework inspired */
+.frieze{
+  position:absolute; left:0; right:0;
+  height: clamp(8px,1.1vh,14px);
+  background: repeating-linear-gradient(135deg,
+    var(--gold) 0 8px, transparent 8px 16px,
+    var(--gold-light) 16px 24px, transparent 24px 32px);
+  opacity:.55;
+  z-index:3;
+}
+.frieze.top{ top:0; }
+.frieze.bottom{ bottom:0; }
+
+/* Rub el Hizb eight-point star — signature mark */
+.star8{
+  --s: 40px;
+  width:var(--s); height:var(--s);
+  position:relative; display:inline-block;
+}
+.star8::before,.star8::after{
+  content:""; position:absolute; inset:0;
+  background: conic-gradient(from 0deg,
+    var(--gold) 0deg 22.5deg, transparent 22.5deg 45deg,
+    var(--gold) 45deg 67.5deg, transparent 67.5deg 90deg,
+    var(--gold) 90deg 112.5deg, transparent 112.5deg 135deg,
+    var(--gold) 135deg 157.5deg, transparent 157.5deg 180deg,
+    var(--gold) 180deg 202.5deg, transparent 202.5deg 225deg,
+    var(--gold) 225deg 247.5deg, transparent 247.5deg 270deg,
+    var(--gold) 270deg 292.5deg, transparent 292.5deg 315deg,
+    var(--gold) 315deg 337.5deg, transparent 337.5deg 360deg);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+.star8::after{ transform:rotate(22.5deg); opacity:.55; }
+
+/* Smart Madrasa brand mark — matches the actual product logo:
+   a flat green rounded square with a bar-chart + dot glyph. */
+.brand-logo{
+  --sz: 64px;
+  width: var(--sz); height: var(--sz);
+  border-radius: 28%;
+  background: #4C8C6E;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 10px 26px -8px rgba(15,76,58,.55);
+  flex:none;
+}
+.brand-logo svg{
+  width:52%; height:52%;
+  stroke: var(--white);
+  fill: var(--white);
+}
+@keyframes logoPulse{
+  0%,100%{ transform: translateY(0) scale(1); }
+  50%{ transform: translateY(-6px) scale(1.03); }
+}
+
+/* Crescent + star — classic Islamic emblem, drawn in pure CSS */
+.crescent-star{
+  position:relative;
+  width: clamp(30px,4vw,42px);
+  height: clamp(30px,4vw,42px);
+  margin: 0 auto clamp(10px,1.6vh,16px);
+}
+.crescent-star .moon{
+  position:absolute; inset:0;
+  border-radius:50%;
+  background: var(--gold-light);
+  box-shadow: 8px -2px 0 -2px var(--gold-light);
+  -webkit-mask-image: radial-gradient(circle at 62% 38%, transparent 0 62%, black 63%);
+  mask-image: radial-gradient(circle at 62% 38%, transparent 0 62%, black 63%);
+}
+.crescent-star .pip{
+  position:absolute;
+  top: -18%; right: -8%;
+  width: 34%; height:34%;
+}
+.crescent-star .pip::before,.crescent-star .pip::after{
+  content:""; position:absolute; inset:0;
+  background: var(--gold-light);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+.crescent-star .pip::after{ transform:rotate(22.5deg); opacity:.6; }
+
+.ornament{ position:absolute; opacity:.5; }
+.ornament.tl{ top:8%; left:5%; animation: floatSlow 10s ease-in-out infinite; }
+.ornament.br{ bottom:8%; right:5%; animation: floatSlow 12s ease-in-out infinite reverse; }
+.ornament .star8{ --s: clamp(32px,4.4vw,56px); }
+
+/* ---------- Arch panel — the mihrab-inspired frame around the message ---------- */
+.arch-wrap{ position:relative; z-index:2; width:100%; max-width: 760px; }
+.arch{
+  position:relative;
+  padding: clamp(38px,6vh,60px) clamp(28px,4vw,56px) clamp(28px,4vh,42px);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(212,175,55,.35);
+  border-top: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 0 0 24px 24px;
+}
+/* the pointed dome, built from two overlapping circular arcs */
+.arch-dome{
+  position:absolute;
+  left:0; right:0; bottom:100%;
+  height: clamp(70px,11vh,120px);
+  overflow:hidden;
+}
+.arch-dome::before,.arch-dome::after{
+  content:"";
+  position:absolute;
+  bottom:-2px;
+  width: 60%;
+  height: 200%;
+  border: 1px solid rgba(212,175,55,.35);
+  border-bottom:none;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(16px);
+}
+.arch-dome::before{ left:-6%; border-radius: 100% 0 0 0 / 100% 0 0 0; transform-origin: bottom right; }
+.arch-dome::after{ right:-6%; border-radius: 0 100% 0 0 / 0 100% 0 0; transform-origin: bottom left; }
+
+.arch-corner{
+  position:absolute;
+  width: clamp(20px,2.6vw,30px);
+  height: clamp(20px,2.6vw,30px);
+  border: 2px solid var(--gold);
+}
+.arch-corner.bl{ left: -1px; bottom:-1px; border-right:none; border-top:none; border-radius:0 0 0 10px; }
+.arch-corner.br{ right: -1px; bottom:-1px; border-left:none; border-top:none; border-radius:0 0 10px 0; }
+
+.content{ position:relative; z-index:2; }
+
+.brand{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  margin-bottom: clamp(14px,2.4vh,24px);
+}
+.brand .brand-logo{ --sz: clamp(30px,3.8vw,40px); border-radius:24%; }
+.brand .brand-logo svg{ width:56%; height:56%; }
+.brand-name{
+  font-family:'Amiri',serif;
+  color:var(--white);
+  font-size: clamp(12px,1.3vw,16px);
+  letter-spacing:.3em;
+  text-transform:uppercase;
+}
+.brand-tag{
+  color:rgba(255,255,255,.58);
+  font-size: clamp(9px,.85vw,11px);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin:0;
+}
+
+.welcome{
+  color:rgba(255,255,255,.72);
+  font-size: clamp(11px,1.3vw,14px);
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  margin-bottom: clamp(6px,1vh,12px);
+}
+.madrasa-title{
+  font-family:'Amiri',serif;
+  font-weight:700;
+  color: var(--white);
+  font-size: clamp(30px,5.6vw,64px);
+  line-height:1.1;
+  margin: 0 0 6px;
+}
+.madrasa-title .var-madrasa-name::before{
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.place{
+  color: var(--gold-light);
+  font-size: clamp(13px,1.7vw,17px);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin: 0 0 clamp(14px,2.2vh,22px);
+}
+
+.divider{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  margin: 0 auto clamp(16px,2.4vh,24px);
+  width: fit-content;
+}
+.divider::before,.divider::after{ content:""; width:40px; height:1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.divider::after{ background: linear-gradient(90deg, var(--gold), transparent); }
+.divider .star8{ --s:12px; }
+
+.achieve{
+  max-width: 540px;
+  margin: 0 auto clamp(20px,3vh,30px);
+  color: rgba(255,255,255,.7);
+  font-size: clamp(12.5px,1.3vw,15px);
+  line-height:1.6;
+  font-style:italic;
+}
+.achieve strong{
+  color: var(--gold-light);
+  font-style:normal;
+  font-weight:600;
+}
+
+.badge{
+  display:inline-flex; align-items:center; gap:9px;
+  padding: clamp(8px,1.1vh,11px) clamp(18px,2vw,24px);
+  border-radius:999px;
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(212,175,55,.45);
+  color: var(--gold-light);
+  font-size: clamp(10.5px,1.1vw,13px);
+  letter-spacing:.08em;
+  backdrop-filter: blur(6px);
+}
+.badge svg{ width:14px; height:14px; }
+
+.footline{
+  position:absolute;
+  bottom: clamp(16px,2.6vh,26px);
+  left:0; right:0;
+  text-align:center;
+  color: rgba(255,255,255,.42);
+  font-size: clamp(9.5px,.9vw,12px);
+  letter-spacing:.08em;
+  z-index:2;
+}
+
+/* ==========================================
+   CLICK TO REVEAL (pure CSS, no JavaScript)
+   ========================================== */
+#reveal{ position:absolute; opacity:0; pointer-events:none; }
+
+.curtain{
+  position:absolute; inset:0;
+  z-index:5;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap: clamp(18px,3.2vh,30px);
+  background: radial-gradient(circle at 50% 40%, var(--primary) 0%, var(--primary-2) 75%);
+  transition: opacity 1.1s cubic-bezier(.22,1,.36,1), visibility 1.1s;
+}
+.curtain-mark{ position:relative; }
+.curtain-mark .brand-logo{ --sz: clamp(68px,9vw,100px); animation: logoPulse 3.2s ease-in-out infinite; }
+.curtain-brand{
+  font-family:'Amiri',serif;
+  color: var(--white);
+  font-size: clamp(16px,2vw,22px);
+  letter-spacing:.32em;
+  text-transform:uppercase;
+}
+.curtain-hint{
+  color: rgba(255,255,255,.5);
+  font-size: clamp(10.5px,1.05vw,12.5px);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin:0;
+}
+.reveal-btn{
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding: clamp(15px,2vh,19px) clamp(32px,3.6vw,48px);
+  border-radius:999px;
+  font-family:'Outfit',sans-serif;
+  font-weight:600;
+  font-size: clamp(13.5px,1.5vw,17px);
+  letter-spacing:.04em;
+  color: var(--primary-2);
+  background: linear-gradient(120deg, var(--gold-light), var(--gold), var(--gold-light));
+  background-size:220% auto;
+  box-shadow: 0 10px 30px -8px rgba(212,175,55,.5);
+  transition: transform .35s ease, box-shadow .35s ease, background-position .8s ease;
+  animation: pulseBtn 2.6s ease-in-out infinite;
+}
+.reveal-btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -8px rgba(212,175,55,.65);
+  background-position:100% center;
+}
+.reveal-btn svg{ width:19px; height:19px; }
+@keyframes pulseBtn{
+  0%,100%{ box-shadow: 0 10px 30px -8px rgba(212,175,55,.5); }
+  50%{ box-shadow: 0 10px 40px -4px rgba(212,175,55,.8); }
+}
+
+#reveal:checked ~ .screen .curtain{ opacity:0; visibility:hidden; pointer-events:none; }
+.arch-wrap{ opacity:0; transition: opacity .6s ease; }
+#reveal:checked ~ .screen .arch-wrap{ opacity:1; }
+#reveal:checked ~ .screen .arch-wrap .brand{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .05s both; }
+#reveal:checked ~ .screen .arch-wrap .welcome{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .15s both; }
+#reveal:checked ~ .screen .arch-wrap .madrasa-title{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .25s both; }
+#reveal:checked ~ .screen .arch-wrap .place{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .32s both; }
+#reveal:checked ~ .screen .arch-wrap .divider{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .4s both; }
+#reveal:checked ~ .screen .arch-wrap .achieve{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .48s both; }
+#reveal:checked ~ .screen .arch-wrap .badge{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .56s both; }
+.footline{ opacity:0; transition: opacity .8s ease .3s; }
+#reveal:checked ~ .screen .footline{ opacity:1; }
+
+@media (max-height:520px){
+  .arch-dome{ display:none; }
+  .arch{ border-radius:24px; border-top: 1px solid rgba(212,175,55,.35); }
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="reveal">
+
+<div class="screen">
+  <span class="frieze top" aria-hidden="true"></span>
+  <span class="frieze bottom" aria-hidden="true"></span>
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <span class="ornament tl" aria-hidden="true"><span class="star8"></span></span>
+  <span class="ornament br" aria-hidden="true"><span class="star8"></span></span>
+
+  <!-- Curtain: what's on screen before the click -->
+  <label for="reveal" class="curtain">
+    <span class="curtain-mark" aria-hidden="true">
+      <span class="brand-logo">
+        <svg viewBox="0 0 24 24" stroke="none"><rect x="5" y="14" width="3.4" height="6" rx="1.2"/><rect x="10.3" y="6" width="3.4" height="14" rx="1.2"/><rect x="15.6" y="10" width="3.4" height="10" rx="1.2"/><circle cx="12" cy="3.6" r="1.5"/></svg>
+      </span>
+    </span>
+    <span class="curtain-brand">Smart Madrasa</span>
+    <span class="reveal-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+      Click to Launch
+    </span>
+    <p class="curtain-hint">Tap or click anywhere to reveal the inauguration</p>
+  </label>
+
+  <div class="arch-wrap">
+    <div class="arch-dome" aria-hidden="true"></div>
+    <div class="arch">
+      <span class="arch-corner bl" aria-hidden="true"></span>
+      <span class="arch-corner br" aria-hidden="true"></span>
+
+      <div class="content">
+        <span class="crescent-star" aria-hidden="true">
+          <span class="moon"></span>
+          <span class="pip"></span>
+        </span>
+
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke="none"><rect x="5" y="14" width="3.4" height="6" rx="1.2"/><rect x="10.3" y="6" width="3.4" height="14" rx="1.2"/><rect x="15.6" y="10" width="3.4" height="10" rx="1.2"/><circle cx="12" cy="3.6" r="1.5"/></svg>
+          </span>
+          <span class="brand-name">Smart Madrasa</span>
+          <p class="brand-tag">Official Digital Management System</p>
+        </div>
+
+        <p class="welcome">Welcome to</p>
+        <h1 class="madrasa-title"><span class="var-madrasa-name"></span></h1>
+        <p class="place"><span class="var-place-name"></span></p>
+
+        <div class="divider" aria-hidden="true"><span class="star8"></span></div>
+
+        <p class="achieve">
+          A complete digital system, now in place. From admissions to attendance,
+          examinations to fees — <strong>every part of our madrasa's administration
+          runs on modern technology.</strong>
+        </p>
+
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+          Inaugurated Successfully
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <p class="footline">Powered by Smart Madrasa &nbsp;·&nbsp; <span class="var-website"></span></p>
+</div>
+
+</body>
+</html>
